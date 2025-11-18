@@ -1,0 +1,121 @@
+@startuml
+' Konfigurasi Tampilan agar terlihat bersih dan profesional
+skinparam backgroundColor #FFFFFF
+skinparam activity {
+  StartColor #2C3E50
+  EndColor #2C3E50
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam note {
+  BackgroundColor #FFF9C4
+  BorderColor #FBC02d
+}
+
+title Logic Flow & Test Case Mapping: Tokopedia Login Feature
+caption Dibuat oleh: Neng Qila | QA Manual Portfolio
+
+start
+:Buka Aplikasi Tokopedia;
+:Navigasi ke Halaman Login;
+
+' Pilihan User: Mau Login Biasa, Sosmed, atau Lupa Password
+split
+    ' === JALUR 1: LOGIN MANUAL (EMAIL & PASS) ===
+    -[hidden]->
+    :<b>User Input: Email & Password</b>;
+    :Input Alamat Email;
+    
+    ' Validasi Format Email
+    if (Format Email Valid?) then (Tidak)
+        #Pink:Tampilkan Error:\n"Format Email Salah";
+        note right
+          <b>TC-004</b>
+          (Input Validation)
+        end note
+        detach
+    else (Ya)
+        :Input Password;
+        :Klik Tombol "Masuk";
+        
+        ' Pengecekan Database
+        if (Email Terdaftar?) then (Tidak)
+            #Pink:Tampilkan Error:\n"Akun Tidak Ditemukan";
+            note right
+              <b>TC-003</b>
+              (Unregistered Email)
+            end note
+            detach
+        else (Ya)
+            if (Password Cocok?) then (Tidak)
+                #Pink:Tampilkan Error:\n"Email/Password Salah";
+                note right
+                  <b>TC-002</b>
+                  (Wrong Password)
+                end note
+                detach
+            else (Ya)
+                #PaleGreen:<b>Login Berhasil</b>\nRedirect ke Homepage;
+                note right
+                  <b>TC-001</b>
+                  (Happy Path)
+                end note
+            endif
+        endif
+    endif
+
+split again
+    ' === JALUR 2: SOCIAL LOGIN (GOOGLE) ===
+    -[hidden]->
+    :<b>User Input: Social Login</b>;
+    :Klik "Lanjutkan dengan Google";
+    :Muncul Pop-up Otentikasi Google;
+    
+    if (User Memberi Izin/Authorize?) then (Tidak / Cancel)
+        :Kembali ke Halaman Login;
+        note right
+          <b>TC-006</b>
+          (Cancel Auth)
+        end note
+        detach
+    else (Ya)
+        :Sistem Memverifikasi Token;
+        
+        if (Verifikasi Berhasil?) then (Ya)
+            #PaleGreen:<b>Login Berhasil</b>\nRedirect ke Homepage;
+            note right
+              <b>TC-005</b>
+              (Social Login Success)
+            end note
+        else (Tidak / Crash)
+            #Red:<b>Aplikasi Crash / Force Close</b>;
+            note right
+              <b>BUG-LOGIN-001</b>
+              (Critical Bug Found)
+            end note
+            detach
+        endif
+    endif
+
+split again
+    ' === JALUR 3: LUPA PASSWORD ===
+    -[hidden]->
+    :<b>User Input: Lupa Password</b>;
+    :Klik "Lupa Password?";
+    :Input Email;
+    :Klik "Kirim Kode/Tautan";
+    
+    if (Email Terdaftar?) then (Ya)
+        #PaleGreen:Kirim Tautan Reset ke Email;
+        note right
+          <b>TC-007</b>
+          (Forgot Password Flow)
+        end note
+    else (Tidak)
+        #Pink:Tampilkan Error:\n"Email Tidak Terdaftar";
+    endif
+end split
+
+stop
+@enduml
