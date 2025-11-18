@@ -1,0 +1,8 @@
+ID,Module,Scenario,Test Steps,Test Data,Expected Result,Status,Severity
+TC-LOG-001,Login,Login Sukses (Email),1. Buka App 2. Masukkan Email 3. Masukkan Pass Benar 4. Klik Masuk,Email: aqila@test.com | Pass: Benar123,User berhasil masuk ke Homepage,PASS,Critical
+TC-LOG-002,Login,Gagal (Password Salah),1. Buka App 2. Masukkan Email 3. Masukkan Pass Salah 4. Klik Masuk,Email: aqila@test.com | Pass: Salah123,Muncul error: "Kata sandi salah, silakan coba lagi",PASS,High
+TC-LOG-003,Login,Gagal (Email Tidak Terdaftar),1. Buka App 2. Masukkan Email Baru 3. Klik Masuk,Email: belumada@test.com,Muncul error: "Akun tidak ditemukan. Daftar dulu yuk!",PASS,High
+TC-LOG-004,Login,Validasi Format Email,1. Buka App 2. Masukkan format ngawur,Email: aqila.tanpaat,Tombol "Lanjut" tidak bisa diklik / disabled,PASS,Medium
+TC-LOG-005,Login,Login via Google (Social),1. Klik "Masuk dengan Google" 2. Pilih Akun di Pop-up,Akun Google: aqila@gmail.com,User langsung masuk tanpa ketik password,FAIL,Critical
+TC-LOG-006,Login,Lupa Password Flow,1. Klik "Lupa Kata Sandi" 2. Input Email 3. Cek Inbox,Email: aqila@test.com,Email reset password diterima di Inbox,PASS,High
+TC-LOG-007,Login,Mata Password (Show/Hide),1. Ketik Password 2. Klik Ikon Mata,Pass: Rahasia123,Teks password berubah dari titik-titik (••••) menjadi teks terbaca,PASS,Low
